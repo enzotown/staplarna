@@ -1,0 +1,11 @@
+# Staplarna — meningar som spelas in hos Shipholm (en per rad, # = kommentar)
+Sortera efter färg!
+Vilken stapel är högst?
+Rätt! Den är högst!
+Nästan! Titta här.
+Fem röda och tre blå!
+Sortera efter storlek!
+Vilken stapel är lägst?
+Rätt! Den är lägst!
+Fem små och tre stora!
+Samma bär, två sätt!
