@@ -690,7 +690,7 @@ function drawIntro() {
 
 function drawSpel() {
   drawBg();
-  text('Staplarna', W * 0.04, L.top, L.titleFs, COL.dim, 'left');
+  text('Staplarna', Math.max(W * 0.04, 76), L.top, L.titleFs, COL.dim, 'left');
   drawMedaljer();
   drawTavla();
 
