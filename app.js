@@ -117,6 +117,8 @@ function layout() {
   /* tavlan med staplarna — meddelanderaden får eget band ovanför */
   L.pillFs = clamp(Math.min(W, H) * 0.036, 13, 24);
   L.pillY = L.top + Math.max(L.titleFs * 1.35, L.pillFs * 1.25);
+  /* smal telefon: pillret når in under rubriken – lämna luft mellan dem */
+  if (W < 600) L.pillY = Math.max(L.pillY, L.top + L.titleFs * 0.6 + L.pillFs * 0.95 + 6);
   L.bw = Math.min(W - 18, 860);
   L.bx0 = (W - L.bw) / 2;
   L.by0 = L.pillY + L.pillFs * 1.15 + Math.max(8, H * 0.014);
