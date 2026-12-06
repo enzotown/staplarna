@@ -11,6 +11,9 @@
 
 'use strict';
 
+// Skolappar's snippet (kotten.js from skolappar.org): rounds for a teacher's class mode
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -347,6 +350,7 @@ function nyRond() {
   G.stacks = [[], []];
   G.fel = 0; G.hint = -9; G.hintR = -1; G.shake = 0; G.shakeG = -1;
   G.wrongT = -9; G.drag = null; G.until = 0; G.free = -9; G.kvitto = false;
+  G.felBar = []; G.felFraga = false;   // what needed a second try (for the round's result)
   /* samma åtta bär i samma ordning, men skålen blandas om */
   const ordning = [];
   for (let i = 0; i < BAR.length; i++) ordning.push(i);
@@ -358,6 +362,7 @@ function nyRond() {
   G.msg = r.rostStart;
   G.msgT = now();
   speak(r.rostStart, true);
+  report('round_start');   // a round = one sorting of the eight berries and its question
 }
 
 function antalKvar() { return G.baren.filter(b => b.stack == null).length; }
@@ -484,6 +489,8 @@ function onUp(x, y) {
   }
   /* fel stapel: vänligt nej, bäret går tillbaka, rätt stapel lyser efter två försök */
   G.fel++;
+  if (G.felBar.indexOf(b.id) < 0) G.felBar.push(b.id);
+  report('hint');
   SND.nej();
   speak(ROND[G.rond].rostFel, true);
   G.shake = 1; G.shakeG = g;
@@ -505,7 +512,11 @@ function svara(g) {
     G.msg = ROND[G.rond].kvitto;
     G.msgT = now() + 0.9;
     G.ratt = g;
+    /* the share of the round's nine answers (eight berries, one question) right at the first try */
+    report('round_done', Math.round(100 * (9 - G.felBar.length - (G.felFraga ? 1 : 0)) / 9));
   } else {
+    G.felFraga = true;
+    report('hint');
     SND.nej();
     G.shake = 1; G.shakeG = g;
     G.wrongT = now();
